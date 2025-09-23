@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-lg border-0">
+            <div class="card-header text-center {% if result.approved %}bg-success{% else %}bg-danger{% endif %} text-white">
+                <h2 class="mb-0">
+                    {% if result.approved %}
+                        <i class="fas fa-check-circle me-2"></i>Loan Approved!
+                    {% else %}
+                        <i class="fas fa-times-circle me-2"></i>Loan Rejected
+                    {% endif %}
+                </h2>
+            </div>
+            <div class="card-body p-4 text-center">
+                <div class="mb-4">
+                    {% if result.approved %}
+                        <i class="fas fa-trophy text-success" style="font-size: 4rem;"></i>
+                    {% else %}
+                        <i class="fas fa-exclamation-triangle text-danger" style="font-size: 4rem;"></i>
+                    {% endif %}
+                </div>
+
+                <h3 class="mb-3">
+                    Prediction: <span class="{% if result.approved %}text-success{% else %}text-danger{% endif %}">
+                        {{ result.prediction }}
+                    </span>
+                </h3>
+
+                <div class="mb-4">
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar {% if result.approved %}bg-success{% else %}bg-danger{% endif %}" 
+                             role="progressbar" style="width: {{ result.confidence }}%">
+                            {{ result.confidence }}% Confidence
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert {% if result.approved %}alert-success{% else %}alert-danger{% endif %}">
+                    {% if result.approved %}
+                        <h5><i class="fas fa-thumbs-up me-2"></i>Congratulations!</h5>
+                        <p class="mb-0">Your loan application has been approved with {{ result.confidence }}% confidence. 
+                        You can proceed with the loan processing.</p>
+                    {% else %}
+                        <h5><i class="fas fa-info-circle me-2"></i>Application Status</h5>
+                        <p class="mb-0">Your loan application has been rejected with {{ result.confidence }}% confidence. 
+                        Please review your financial profile and try again later.</p>
+                    {% endif %}
+                </div>
+
+                <div class="mt-4">
+                    <a href="{{ url_for('home') }}" class="btn btn-primary me-3">
+                        <i class="fas fa-redo me-2"></i>Try Another Prediction
+                    </a>
+                    <button onclick="window.print()" class="btn btn-outline-secondary">
+                        <i class="fas fa-print me-2"></i>Print Result
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Information -->
+        <div class="card mt-4 border-0 shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>Important Notes
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        This prediction is based on machine learning analysis
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Final approval depends on bank's internal policies
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Keep your financial documents ready for verification
+                    </li>
+                    <li class="mb-0">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Contact your bank for detailed loan terms and conditions
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Add some animation to the result
+    document.addEventListener('DOMContentLoaded', function() {
+        const card = document.querySelector('.card');
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.5s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, 100);
+    });
+</script>
+{% endblock %}
