@@ -1,0 +1,57 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+
+# Virtual environments
+venv/
+.env/
+.venv/
+env/
+ENV/
+
+# Environment/config
+*.env
+*.env.*
+.env.local
+
+# Packaging/build
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Test/coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore ML training code and data
+ML-Model/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Flask instance folder (if used)
+instance/
+
+# Dataset (optional, if too large or private)
+*.csv
+
+
+
+# DO NOT ignore model artifacts (we want these)
+# models/*.pkl should be committed
+
