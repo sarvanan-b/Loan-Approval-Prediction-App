@@ -6,7 +6,7 @@ services:
     rootDir: Web-App
     buildCommand: |
       python -m pip install --upgrade pip setuptools wheel
-      pip install -r Web-App/requirements.txt
+      pip install -r requirements.txt
     startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
     autoDeploy: false  # control deploy via CI/CD
     healthCheckPath: /
